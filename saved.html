@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Saved Business Names</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* These styles are already likely present */
+body {
+  background-color: rgb(9, 17, 30);
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  padding: 20px;
+  margin: 0;
+}
+
+.main-header {
+  margin-top: 40px;
+}
+
+.animated-heading {
+  font-size: 2.5rem;
+  color: rgb(241, 195, 62);
+}
+
+.results-section {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.result-item {
+  background-color: #1b2435;
+  margin: 10px;
+  padding: 12px 20px;
+  width: 60%;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.result-item:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 10px rgba(241, 195, 62, 0.4);
+}
+
+.save-btn {
+  background-color: rgb(241, 195, 62);
+  color: rgb(9, 17, 30);
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.save-btn:hover {
+  opacity: 0.9;
+}
+.results-section p {
+  color: rgb(241, 195, 62);
+  font-style: italic;
+  margin-top: 40px;
+  font-size: 1.1rem;
+}
+
+  </style>
+</head>
+<body>
+
+  <header class="main-header">
+    <h1 class="animated-heading">Your Saved Business Names</h1>
+    <p>Here's what you've saved so far</p>
+  </header>
+
+  <section class="results-section" id="savedList">
+    <!-- Saved names will appear here -->
+  </section>
+  <h2>Welcome, <span id="username"></span>! 👋</h2>
+
+  
+  <footer>
+    <p>© 2025 Weblyn | Business Name Generator</p>
+  </footer>
+
+  <script>
+    const savedNames = JSON.parse(localStorage.getItem("savedNames")) || [];
+
+    const savedList = document.getElementById("savedList");
+
+    if (savedNames.length === 0) {
+      savedList.innerHTML = "<p style='margin-top:30px;'>No names saved yet.</p>";
+    } else {
+      savedNames.forEach((name, index) => {
+        const div = document.createElement("div");
+        div.className = "result-item";
+        div.innerHTML = `
+          <span>${name}</span>
+          <button class="save-btn" onclick="removeName(${index})">❌ Delete</button>
+        `;
+        savedList.appendChild(div);
+      });
+    }
+
+    function removeName(index) {
+      savedNames.splice(index, 1);
+      localStorage.setItem("savedNames", JSON.stringify(savedNames));
+      location.reload();
+    }
+ 
+  </script>
+
+</body>
+</html>

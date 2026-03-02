@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Business Name Generator + Login</title>
+  <style>
+    body {
+      background: #0c111d;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .hidden { display: none; }
+
+    input[type="text"], input[type="password"] {
+      padding: 10px;
+      width: 300px;
+      border-radius: 5px;
+      border: none;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: gold;
+      color: black;
+      border: none;
+      border-radius: 5px;
+      margin: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      background: #1a1f2e;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+    }
+
+    a {
+      color: #0bc2ff;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Section -->
+  <div id="loginSection" class="container">
+    <h1>Login</h1>
+    <input type="text" id="username" placeholder="Username"><br>
+    <input type="password" id="password" placeholder="Password"><br>
+    <button onclick="login()">Login</button>
+  </div>
+
+  <!-- Generator Section -->
+  <div id="generatorSection" class="container hidden">
+    <h1>Business Name Generator</h1>
+    <input type="text" id="keywordInput" placeholder="Enter your business keyword">
+    <button onclick="generateNames()">Generate</button>
+    <button onclick="goToSaved()">Go to Saved Names</button>
+    <button onclick="logout()">Logout</button>
+
+    <ul id="nameList"></ul>
+  </div>
+
+  <script>
+    const loginSection = document.getElementById("loginSection");
+    const generatorSection = document.getElementById("generatorSection");
+
+    // Show generator if already logged in
+    if (localStorage.getItem("loggedIn") === "true") {
+      loginSection.classList.add("hidden");
+      generatorSection.classList.remove("hidden");
+    }
+
+    function login() {
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      // Set your login credentials here
+      if (username === "admin" && password === "1234") {
+        localStorage.setItem("loggedIn", "true");
+        loginSection.classList.add("hidden");
+        generatorSection.classList.remove("hidden");
+      } else {
+        alert("Invalid credentials. Try admin / 1234");
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedIn");
+      location.reload();
+    }
+
+    function generateNames() {
+      const keyword = document.getElementById("keywordInput").value.trim();
+      const nameList = document.getElementById("nameList");
+      nameList.innerHTML = "";
+
+      if (!keyword) return;
+
+      const prefixes = ["Get", "Go", "My", "The", "Easy", "Smart", "Quick"];
+      const suffixes = ["Hub", "ify", "Labs", "Nest", "Spark", "X", "Tech"];
+
+      let generated = [];
+
+      for (let i = 0; i < 5; i++) {
+        let name = prefixes[Math.floor(Math.random() * prefixes.length)] +
+                   keyword.charAt(0).toUpperCase() + keyword.slice(1) +
+                   suffixes[Math.floor(Math.random() * suffixes.length)];
+        generated.push(name);
+      }
+
+      generated.forEach(name => {
+        const li = document.createElement("li");
+        li.textContent = name;
+
+        const saveBtn = document.createElement("button");
+        saveBtn.textContent = "Save";
+        saveBtn.style.marginLeft = "10px";
+        saveBtn.onclick = () => saveName(name);
+
+        li.appendChild(saveBtn);
+        nameList.appendChild(li);
+      });
+    }
+
+    function saveName(name) {
+      let saved = JSON.parse(localStorage.getItem("savedNames")) || [];
+      if (!saved.includes(name)) {
+        saved.push(name);
+        localStorage.setItem("savedNames", JSON.stringify(saved));
+        alert("Name saved!");
+      } else {
+        alert("Already saved!");
+      }
+    }
+
+    function goToSaved() {
+      window.location.href = "saved.html";
+    }
+  </script>
+</body>
+</html>
